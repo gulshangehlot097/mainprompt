@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Check-in — MindEase</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-name">MindEase</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Dashboard</a>
+      <a href="checkin.html" class="nav-link active">Check-in</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="insights.html" class="nav-link">Insights</a>
+      <a href="resources.html" class="nav-link">Resources</a>
+    </div>
+    <div class="nav-streak">
+      <span class="fire">🔥</span>
+      <span id="streak-display">0 days</span>
+    </div>
+  </nav>
+
+  <main style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 24px 80px;">
+    <div class="page-header">
+      <h1 class="page-title">Daily Check-in</h1>
+      <p class="page-sub" id="today-date"></p>
+    </div>
+
+    <!-- Mood -->
+    <div class="form-card">
+      <h3>How are you feeling right now?</h3>
+      <div class="mood-grid">
+        <button class="mood-opt" data-mood="awful" onclick="selectMood(this)">
+          <span class="m-emoji">😞</span><span class="m-label">Awful</span>
+        </button>
+        <button class="mood-opt" data-mood="low" onclick="selectMood(this)">
+          <span class="m-emoji">😕</span><span class="m-label">Low</span>
+        </button>
+        <button class="mood-opt" data-mood="okay" onclick="selectMood(this)">
+          <span class="m-emoji">😐</span><span class="m-label">Okay</span>
+        </button>
+        <button class="mood-opt" data-mood="good" onclick="selectMood(this)">
+          <span class="m-emoji">🙂</span><span class="m-label">Good</span>
+        </button>
+        <button class="mood-opt" data-mood="great" onclick="selectMood(this)">
+          <span class="m-emoji">😄</span><span class="m-label">Great</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sliders -->
+    <div class="form-card">
+      <h3>Today's vitals</h3>
+      <div class="slider-row">
+        <div class="slider-group">
+          <div class="slider-label">Energy level <span id="energy-val">5</span>/10</div>
+          <input type="range" id="energy" min="1" max="10" value="5" step="1"
+            oninput="document.getElementById('energy-val').textContent=this.value"/>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">Sleep hours <span id="sleep-val">7.0</span>h</div>
+          <input type="range" id="sleep" min="2" max="12" value="7" step="0.5"
+            oninput="document.getElementById('sleep-val').textContent=parseFloat(this.value).toFixed(1)"/>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">Stress level <span id="stress-val">4</span>/10</div>
+          <input type="range" id="stress" min="1" max="10" value="4" step="1"
+            oninput="document.getElementById('stress-val').textContent=this.value"/>
+        </div>
+        <div class="slider-group">
+          <div class="slider-label">Anxiety level <span id="anxiety-val">3</span>/10</div>
+          <input type="range" id="anxiety" min="1" max="10" value="3" step="1"
+            oninput="document.getElementById('anxiety-val').textContent=this.value"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stress Triggers -->
+    <div class="form-card">
+      <h3>What's stressing you today? (select all that apply)</h3>
+      <div class="chips">
+        <button class="chip" data-trigger="syllabus" onclick="toggleTrigger(this)">📚 Syllabus pressure</button>
+        <button class="chip" data-trigger="mock-test" onclick="toggleTrigger(this)">📝 Mock test results</button>
+        <button class="chip" data-trigger="comparison" onclick="toggleTrigger(this)">👥 Comparison with peers</button>
+        <button class="chip" data-trigger="family" onclick="toggleTrigger(this)">👨‍👩‍👧 Family expectations</button>
+        <button class="chip" data-trigger="revision" onclick="toggleTrigger(this)">🔁 Pending revision</button>
+        <button class="chip" data-trigger="time" onclick="toggleTrigger(this)">⏰ Not enough time</button>
+        <button class="chip" data-trigger="doubt" onclick="toggleTrigger(this)">🤔 Self-doubt</button>
+        <button class="chip" data-trigger="health" onclick="toggleTrigger(this)">💊 Physical health</button>
+        <button class="chip" data-trigger="burnout" onclick="toggleTrigger(this)">🔥 Burnout</button>
+        <button class="chip" data-trigger="distraction" onclick="toggleTrigger(this)">📱 Distractions</button>
+        <button class="chip" data-trigger="nothing" onclick="toggleTrigger(this)">✅ Nothing — feeling fine!</button>
+      </div>
+    </div>
+
+    <!-- Habits -->
+    <div class="form-card">
+      <h3>Today's wellness habits</h3>
+      <div class="habits-grid">
+        <button class="habit-btn" data-habit="exercise" onclick="toggleHabit(this)">
+          <span class="h-icon">🏃</span><span class="h-name">Exercise / Walk</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="hydration" onclick="toggleHabit(this)">
+          <span class="h-icon">💧</span><span class="h-name">Hydration (2L+)</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="meditation" onclick="toggleHabit(this)">
+          <span class="h-icon">🧘</span><span class="h-name">Meditation</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="breaks" onclick="toggleHabit(this)">
+          <span class="h-icon">⏸️</span><span class="h-name">Regular breaks</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="nutrition" onclick="toggleHabit(this)">
+          <span class="h-icon">🥗</span><span class="h-name">Healthy meals</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="social" onclick="toggleHabit(this)">
+          <span class="h-icon">💬</span><span class="h-name">Talked to someone</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="no-phone" onclick="toggleHabit(this)">
+          <span class="h-icon">📵</span><span class="h-name">Reduced screen time</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="reading" onclick="toggleHabit(this)">
+          <span class="h-icon">📖</span><span class="h-name">Light reading</span>
+          <div class="habit-check">✓</div>
+        </button>
+        <button class="habit-btn" data-habit="sleep-time" onclick="toggleHabit(this)">
+          <span class="h-icon">🛌</span><span class="h-name">Slept on time</span>
+          <div class="habit-check">✓</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Note -->
+    <div class="form-card">
+      <h3>One thing on your mind (optional)</h3>
+      <textarea id="checkin-note" placeholder="What's taking up space in your head today?"></textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submitCheckin()">Save Check-in 💚</button>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    document.getElementById('streak-display').textContent = getStreak() + ' day' + (getStreak()!==1?'s':'');
+    initCheckin();
+  </script>
+</body>
+</html>

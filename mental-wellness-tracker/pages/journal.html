@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Journal — MindEase</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-name">MindEase</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Dashboard</a>
+      <a href="checkin.html" class="nav-link">Check-in</a>
+      <a href="journal.html" class="nav-link active">Journal</a>
+      <a href="insights.html" class="nav-link">Insights</a>
+      <a href="resources.html" class="nav-link">Resources</a>
+    </div>
+    <div class="nav-streak">
+      <span class="fire">🔥</span>
+      <span id="streak-display">0 days</span>
+    </div>
+  </nav>
+
+  <main style="position:relative;z-index:1;max-width:720px;margin:0 auto;padding:40px 24px 80px;">
+    <div class="page-header">
+      <h1 class="page-title">Your Journal</h1>
+      <p class="page-sub">A private space to reflect, vent, and grow.</p>
+    </div>
+
+    <!-- Write new entry -->
+    <div class="form-card">
+      <h3>New entry — <span id="journal-date"></span></h3>
+      <div style="margin-bottom:16px;">
+        <p style="font-size:13px;color:var(--text3);margin-bottom:10px;">Your mood right now:</p>
+        <div class="mood-grid">
+          <button class="mood-opt" data-mood="awful" onclick="selectMood(this)"><span class="m-emoji">😞</span><span class="m-label">Awful</span></button>
+          <button class="mood-opt" data-mood="low" onclick="selectMood(this)"><span class="m-emoji">😕</span><span class="m-label">Low</span></button>
+          <button class="mood-opt" data-mood="okay" onclick="selectMood(this)"><span class="m-emoji">😐</span><span class="m-label">Okay</span></button>
+          <button class="mood-opt" data-mood="good" onclick="selectMood(this)"><span class="m-emoji">🙂</span><span class="m-label">Good</span></button>
+          <button class="mood-opt" data-mood="great" onclick="selectMood(this)"><span class="m-emoji">😄</span><span class="m-label">Great</span></button>
+        </div>
+      </div>
+      <textarea id="journal-text" placeholder="Write freely... this is your safe space 🌿" rows="7"></textarea>
+      <div class="chips" style="margin-bottom:16px;">
+        <button class="chip" onclick="addPrompt('Today I am grateful for...')">🙏 Gratitude</button>
+        <button class="chip" onclick="addPrompt('Something that challenged me today: ')">⚡ Challenge</button>
+        <button class="chip" onclick="addPrompt('I am proud of myself for...')">🏆 Win</button>
+        <button class="chip" onclick="addPrompt('What I am worried about: ')">😟 Worry</button>
+        <button class="chip" onclick="addPrompt('Tomorrow I want to focus on...')">🎯 Intention</button>
+        <button class="chip" onclick="addPrompt('My study felt... because...')">📚 Study reflection</button>
+        <button class="chip" onclick="addPrompt('A message to my future self: ')">✉️ Letter</button>
+      </div>
+      <button class="submit-btn" onclick="saveJournalEntry()">Save Entry 📓</button>
+    </div>
+
+    <!-- Past entries -->
+    <h2 class="section-title">Past Entries</h2>
+    <div id="journal-list" class="journal-list"></div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById('journal-date').textContent = new Date().toLocaleDateString('en-IN', {day:'numeric', month:'long'});
+    document.getElementById('streak-display').textContent = getStreak() + ' day' + (getStreak()!==1?'s':'');
+    loadJournal();
+  </script>
+</body>
+</html>

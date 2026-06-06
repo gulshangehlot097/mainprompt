@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Insights — MindEase</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-name">MindEase</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Dashboard</a>
+      <a href="checkin.html" class="nav-link">Check-in</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="insights.html" class="nav-link active">Insights</a>
+      <a href="resources.html" class="nav-link">Resources</a>
+    </div>
+    <div class="nav-streak">
+      <span class="fire">🔥</span>
+      <span id="streak-display">0 days</span>
+    </div>
+  </nav>
+
+  <main style="position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 80px;">
+    <div class="page-header">
+      <h1 class="page-title">Your Insights</h1>
+      <p class="page-sub">Patterns from your check-ins. Knowledge is power.</p>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val" id="ins-streak">0</div>
+        <div class="stat-label">🔥 Day Streak</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="ins-total">0</div>
+        <div class="stat-label">📅 Total Check-ins</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="ins-stress">—</div>
+        <div class="stat-label">😤 Avg Stress</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="ins-sleep">—</div>
+        <div class="stat-label">😴 Avg Sleep (h)</div>
+      </div>
+    </div>
+
+    <!-- Mood Chart -->
+    <div class="chart-wrapper">
+      <div class="chart-title">Mood — Last 7 Days</div>
+      <div class="bar-chart" id="mood-chart"></div>
+    </div>
+
+    <!-- Triggers Analysis -->
+    <div class="chart-wrapper">
+      <div class="chart-title">Your Top Stress Triggers</div>
+      <div id="triggers-chart"></div>
+    </div>
+
+    <!-- Habit Score -->
+    <div class="chart-wrapper">
+      <div class="chart-title">Habit Completion This Week</div>
+      <div id="habits-chart"></div>
+    </div>
+
+    <!-- Insights Tips -->
+    <div class="form-card" id="ai-tips">
+      <h3>💡 Personalised Suggestion</h3>
+      <p id="tips-text" style="color:var(--text2);line-height:1.7;font-size:14px;">Complete a few check-ins to see personalised suggestions!</p>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById('streak-display').textContent = getStreak() + ' day' + (getStreak()!==1?'s':'');
+    loadInsights();
+    loadTriggers();
+    loadHabitStats();
+    generateTips();
+
+    function loadTriggers() {
+      const entries = getEntries();
+      const triggerCount = {};
+      entries.forEach(e => (e.triggers||[]).forEach(t => { triggerCount[t] = (triggerCount[t]||0)+1; }));
+      const sorted = Object.entries(triggerCount).sort((a,b)=>b[1]-a[1]).slice(0,6);
+      const el = document.getElementById('triggers-chart');
+      if (!sorted.length) { el.innerHTML='<p style="color:var(--text3);padding:16px 0">No trigger data yet. Complete check-ins to see patterns.</p>'; return; }
+      const max = sorted[0][1];
+      const labels = {
+        syllabus:'📚 Syllabus pressure', 'mock-test':'📝 Mock test results',
+        comparison:'👥 Comparison with peers', family:'👨‍👩‍👧 Family expectations',
+        revision:'🔁 Pending revision', time:'⏰ Not enough time',
+        doubt:'🤔 Self-doubt', health:'💊 Physical health',
+        burnout:'🔥 Burnout', distraction:'📱 Distractions', nothing:'✅ All good'
+      };
+      el.innerHTML = sorted.map(([t,c]) => `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div style="width:160px;font-size:13px;color:var(--text2)">${labels[t]||t}</div>
+          <div style="flex:1;height:8px;background:var(--surface2);border-radius:4px;">
+            <div style="height:100%;width:${(c/max*100).toFixed(0)}%;background:var(--accent);border-radius:4px;"></div>
+          </div>
+          <div style="font-size:13px;color:var(--accent);font-weight:600;min-width:24px">${c}</div>
+        </div>
+      `).join('');
+    }
+
+    function loadHabitStats() {
+      const entries = getEntries().slice(-7);
+      const habitCount = {};
+      const habitLabels = {
+        exercise:'🏃 Exercise', hydration:'💧 Hydration', meditation:'🧘 Meditation',
+        breaks:'⏸️ Breaks', nutrition:'🥗 Nutrition', social:'💬 Social',
+        'no-phone':'📵 Screen time', reading:'📖 Reading', 'sleep-time':'🛌 Sleep'
+      };
+      entries.forEach(e => (e.habits||[]).forEach(h => { habitCount[h] = (habitCount[h]||0)+1; }));
+      const el = document.getElementById('habits-chart');
+      const sorted = Object.entries(habitCount).sort((a,b)=>b[1]-a[1]);
+      if (!sorted.length) { el.innerHTML='<p style="color:var(--text3);padding:16px 0">Log some habits in your check-ins first.</p>'; return; }
+      const max = Math.min(entries.length, 7) || 1;
+      el.innerHTML = sorted.map(([h,c]) => `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+          <div style="width:150px;font-size:13px;color:var(--text2)">${habitLabels[h]||h}</div>
+          <div style="flex:1;height:8px;background:var(--surface2);border-radius:4px;">
+            <div style="height:100%;width:${(c/max*100).toFixed(0)}%;background:var(--primary);border-radius:4px;"></div>
+          </div>
+          <div style="font-size:13px;color:var(--primary);font-weight:600;min-width:30px">${c}/${max}</div>
+        </div>
+      `).join('');
+    }
+
+    function generateTips() {
+      const entries = getEntries().slice(-7);
+      const el = document.getElementById('tips-text');
+      if (!entries.length) return;
+      const avgStress = entries.reduce((a,e)=>a+(e.stress||0),0)/entries.length;
+      const avgSleep = entries.reduce((a,e)=>a+(e.sleep||0),0)/entries.length;
+      const topTriggers = {};
+      entries.forEach(e=>(e.triggers||[]).forEach(t=>{topTriggers[t]=(topTriggers[t]||0)+1;}));
+      const topT = Object.entries(topTriggers).sort((a,b)=>b[1]-a[1])[0]?.[0];
+      let tip = '';
+      if (avgStress > 6) tip += '⚠️ Your stress has been high this week. Try the 4-7-8 breathing technique or take a 10-minute walk before your study session. ';
+      if (avgSleep < 6) tip += '😴 You\'re averaging under 6 hours of sleep — this reduces memory retention by up to 40%. Prioritise 7-8 hours. ';
+      if (topT === 'comparison') tip += '👥 You\'ve been comparing yourself to others. Remember: every topper has their own timeline. Focus on your 1% improvement daily. ';
+      if (topT === 'doubt') tip += '🤔 Self-doubt is showing up frequently. Write down 3 things you\'ve understood well this week — your brain needs evidence of progress. ';
+      if (topT === 'burnout') tip += '🔥 Burnout signals detected. Schedule a proper rest day — guilt-free. Top performers rest strategically. ';
+      if (!tip) tip = '🌟 You\'re doing well! Keep maintaining your check-in streak and healthy habits. Consistency is what separates aspirants from toppers.';
+      el.textContent = tip;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resources — MindEase</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🧠</span>
+      <span class="brand-name">MindEase</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Dashboard</a>
+      <a href="checkin.html" class="nav-link">Check-in</a>
+      <a href="journal.html" class="nav-link">Journal</a>
+      <a href="insights.html" class="nav-link">Insights</a>
+      <a href="resources.html" class="nav-link active">Resources</a>
+    </div>
+    <div class="nav-streak">
+      <span class="fire">🔥</span>
+      <span id="streak-display">0 days</span>
+    </div>
+  </nav>
+
+  <main style="position:relative;z-index:1;max-width:900px;margin:0 auto;padding:40px 24px 80px;">
+    <div class="page-header">
+      <h1 class="page-title">Wellness Resources</h1>
+      <p class="page-sub">Tools, helplines, and tips for students under pressure.</p>
+    </div>
+
+    <!-- Breathing Exercise -->
+    <div class="form-card" style="margin-bottom:24px;">
+      <h3>🌬️ Box Breathing Exercise (4-4-4-4)</h3>
+      <p style="font-size:13px;color:var(--text3);margin-bottom:20px;">Clinically proven to reduce anxiety in under 2 minutes. Used by athletes and army personnel.</p>
+      <div class="breath-circle-container">
+        <div class="breath-circle" id="breath-circle" onclick="startBreathing()">Start</div>
+        <div class="breath-instruction" id="breath-instr">Click to begin box breathing</div>
+      </div>
+    </div>
+
+    <div class="resource-grid">
+      <!-- Crisis Helplines -->
+      <div class="resource-card">
+        <span class="resource-tag tag-crisis">🆘 Crisis Helplines</span>
+        <div class="resource-title">Need to talk to someone right now?</div>
+        <div class="resource-body">
+          <strong>iCall (TISS):</strong> 9152987821<br/>
+          <strong>Vandrevala Foundation:</strong> 1860-2662-345 (24/7)<br/>
+          <strong>SNEHA India:</strong> 044-24640050<br/>
+          <strong>iCall Chat:</strong> Available Mon–Sat, 8am–10pm<br/><br/>
+          You are not alone. Asking for help is strength.
+        </div>
+        <a class="resource-link" href="https://icallhelpline.org" target="_blank">Visit iCall →</a>
+      </div>
+
+      <!-- Study-Stress Tips -->
+      <div class="resource-card">
+        <span class="resource-tag tag-tips">📚 Study-Stress Management</span>
+        <div class="resource-title">Evidence-based exam strategies</div>
+        <div class="resource-body">
+          ✅ <strong>Pomodoro:</strong> 25 min study + 5 min break<br/>
+          ✅ <strong>Sleep before exams:</strong> Consolidates memory<br/>
+          ✅ <strong>Limit social comparison:</strong> Their timeline ≠ yours<br/>
+          ✅ <strong>Exercise daily:</strong> Even 20 min boosts focus<br/>
+          ✅ <strong>One subject per session:</strong> Reduces cognitive load<br/>
+          ✅ <strong>Write your worries:</strong> Externalises anxiety
+        </div>
+      </div>
+
+      <!-- Mindfulness -->
+      <div class="resource-card">
+        <span class="resource-tag tag-mindfulness">🧘 5-Minute Mindfulness</span>
+        <div class="resource-title">The 5-4-3-2-1 Grounding Technique</div>
+        <div class="resource-body">
+          When overwhelmed, name:<br/><br/>
+          👁️ <strong>5 things</strong> you can see<br/>
+          ✋ <strong>4 things</strong> you can touch<br/>
+          👂 <strong>3 things</strong> you can hear<br/>
+          👃 <strong>2 things</strong> you can smell<br/>
+          👅 <strong>1 thing</strong> you can taste<br/><br/>
+          This instantly grounds you in the present.
+        </div>
+      </div>
+
+      <!-- Affirmations -->
+      <div class="resource-card">
+        <span class="resource-tag tag-breathing">💬 Daily Affirmations</span>
+        <div class="resource-title">For competitive exam students</div>
+        <div class="resource-body" id="affirmation-body">
+          Loading affirmation...
+        </div>
+        <button onclick="nextAffirmation()" style="background:transparent;border:1px solid var(--border);color:var(--text2);padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Sora',sans-serif;margin-top:8px;">Next affirmation →</button>
+      </div>
+
+      <!-- Burnout Warning -->
+      <div class="resource-card">
+        <span class="resource-tag tag-crisis">⚠️ Burnout Signs</span>
+        <div class="resource-title">Know when to pause</div>
+        <div class="resource-body">
+          Watch out for:<br/><br/>
+          • Inability to concentrate despite trying<br/>
+          • Feeling nothing about success or failure<br/>
+          • Persistent fatigue after sleep<br/>
+          • Irritability with family or friends<br/>
+          • Crying without knowing why<br/>
+          • Feeling your efforts are pointless<br/><br/>
+          <strong>If 3+ apply — take a full rest day. Non-negotiable.</strong>
+        </div>
+      </div>
+
+      <!-- Sleep Tips -->
+      <div class="resource-card">
+        <span class="resource-tag tag-tips">😴 Sleep Optimisation</span>
+        <div class="resource-title">Sleep is not laziness — it's revision</div>
+        <div class="resource-body">
+          🧠 Sleep moves short-term memory to long-term<br/>
+          📵 No phone 45 min before bed<br/>
+          🌡️ Cooler room = deeper sleep<br/>
+          ⏰ Same sleep time every day matters<br/>
+          ☕ No caffeine after 3pm<br/>
+          📚 Light revision before sleep helps retention<br/><br/>
+          <strong>Target: 7–8 hours nightly.</strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/app.js"></script>
+  <script>
+    document.getElementById('streak-display').textContent = getStreak() + ' day' + (getStreak()!==1?'s':'');
+
+    const AFFIRMATIONS = [
+      "I am more than my rank or result. My worth is not measured by a score.",
+      "Every chapter I complete today is one step closer to my goal.",
+      "I have survived 100% of my hard days so far.",
+      "I am not behind. I am on my own unique path.",
+      "Rest is part of my preparation, not a weakness.",
+      "I choose progress over perfection today.",
+      "My consistency will compound into results.",
+      "I have everything I need to succeed.",
+      "It's okay to not know everything right now. I am learning.",
+      "I am proud of how far I have come."
+    ];
+    let affIdx = new Date().getDate() % AFFIRMATIONS.length;
+    function showAffirmation() {
+      document.getElementById('affirmation-body').textContent = '"' + AFFIRMATIONS[affIdx] + '"';
+    }
+    function nextAffirmation() {
+      affIdx = (affIdx + 1) % AFFIRMATIONS.length;
+      showAffirmation();
+    }
+    showAffirmation();
+  </script>
+</body>
+</html>
